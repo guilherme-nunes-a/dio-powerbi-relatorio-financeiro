@@ -1,0 +1,5 @@
+/// Pasta onde o repositório foi clonado. É o único ajuste para abrir o relatório em outra máquina.
+expression PastaProjeto = "C:\Users\user\Documents\dio-powerbi-relatorio-financeiro\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 3f722352-5353-5c00-95e7-f8358e969ca4
+
+	annotation PBI_ResultType = Text

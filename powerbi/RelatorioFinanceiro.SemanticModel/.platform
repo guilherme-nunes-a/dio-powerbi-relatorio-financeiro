@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "RelatorioFinanceiro"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "27454e3a-f1cf-5c26-958e-50d73ef56bdc"
+  }
+}

@@ -1,0 +1,43 @@
+table _Medidas
+	lineageTag: ec0892e4-c42e-5a18-8187-4b4dfee169e2
+
+	/// Vendas líquidas (já com desconto).
+	measure Vendas = SUM ( financials[Sales] )
+		formatString: \$#,0
+		lineageTag: 01bd6cf3-d3b4-53a8-8f7c-232711721391
+
+	/// Quantidade de unidades vendidas.
+	measure 'Unidades vendidas' = SUM ( financials[Units Sold] )
+		formatString: #,0
+		lineageTag: 88657ca7-929d-59be-a2e3-2c3870854fb7
+
+	/// Vendas menos o custo dos produtos vendidos (COGS).
+	measure Lucro = SUM ( financials[Profit] )
+		formatString: \$#,0
+		lineageTag: c3646936-838a-51e5-8910-fc08f63efb84
+
+	/// Vendas brutas divididas pelas unidades. Somar o preço de cada linha, como na aula, não tem significado.
+	measure 'Preço médio de venda' = DIVIDE ( SUM ( financials[Gross Sales] ), [Unidades vendidas] )
+		formatString: \$#,0.00
+		lineageTag: 303eeede-aa50-5975-b0f7-94137343e6c4
+
+	/// Parte das vendas que vira lucro.
+	measure 'Margem %' = DIVIDE ( [Lucro], [Vendas] )
+		formatString: 0.0%
+		lineageTag: 7b4c9335-5cd0-5138-8f21-2555014830e0
+
+	column Coluna
+		dataType: string
+		isHidden
+		lineageTag: b207cc62-e149-57f6-892a-3761a962d5a9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Coluna]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Medidas = calculated
+		mode: import
+		source = ROW ( "Coluna", BLANK () )
+
+	annotation PBI_ResultType = Table
