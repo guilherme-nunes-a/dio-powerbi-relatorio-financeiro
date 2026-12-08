@@ -1,0 +1,30 @@
+// Conferência: cole na Exibição de consulta DAX do Power BI Desktop e execute.
+// Cada linha compara o número do relatório com a soma direta da planilha (tabela do README).
+// "Bate" precisa ser 1 em todas as linhas.
+EVALUATE
+VAR Comparacao =
+    ADDCOLUMNS (
+        DATATABLE (
+            "Indicador", STRING, "Planilha", DOUBLE,
+            {
+                { "Vendas", 118726350.26 },
+                { "Unidades vendidas", 1125806 },
+                { "Lucro", 16893702.26 },
+                { "Lucro França", 3781020.78 },
+                { "Vendas Estados Unidos", 25029830.16 },
+                { "Lucro Enterprise", -614545.62 }
+            }
+        ),
+        "Relatório",
+            SWITCH (
+                [Indicador],
+                "Vendas", [Vendas],
+                "Unidades vendidas", [Unidades vendidas],
+                "Lucro", [Lucro],
+                "Lucro França", CALCULATE ( [Lucro], financials[Country] = "France" ),
+                "Vendas Estados Unidos", CALCULATE ( [Vendas], financials[Country] = "United States of America" ),
+                "Lucro Enterprise", CALCULATE ( [Lucro], financials[Segment] = "Enterprise" )
+            )
+    )
+RETURN
+    ADDCOLUMNS ( Comparacao, "Bate", IF ( ABS ( [Relatório] - [Planilha] ) < 0.01, 1, 0 ) )
