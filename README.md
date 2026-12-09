@@ -6,14 +6,14 @@ Primeiro relatório da Formação Power BI Analyst da DIO: três páginas sobre 
 
 ## Em 30 segundos
 
-O desafio pedia para replicar duas páginas feitas na aula e criar uma terceira com dois mapas e uma pizza. Usei a terceira para responder uma pergunta simples: **o país que mais vende é o que mais dá lucro?**
+O desafio pedia para replicar duas páginas feitas na aula e criar uma terceira com dois mapas e uma pizza. A terceira página responde a uma pergunta simples: **o país que mais vende é o que mais dá lucro?**
 
 | | |
 |---|---|
 | **De onde parti** | Planilha `Financial Sample.xlsx` (700 linhas de vendas por segmento, país e produto, set/2013 a dez/2014) |
 | **O que construí** | Relatório com 3 páginas: produtos e período, países, e onde está o lucro |
 | **O que o relatório mostrou** | Os Estados Unidos lideram em vendas (US$ 25,0 mi), mas a França lidera em lucro (US$ 3,8 mi). O governo responde por 67% do lucro. O segmento Enterprise dá prejuízo de US$ 615 mil |
-| **Como sei que os números estão certos** | Uma consulta DAX compara os números do relatório com a soma direta da planilha, e um teste em Python confere as tabelas deste README |
+| **Como sei que os números estão certos** | Uma consulta DAX compara seis números do relatório com a soma direta da planilha (todos batem), e um teste em Python confere as tabelas deste README |
 
 > Base pública de exemplo da Microsoft. Os dados são fictícios.
 
@@ -40,17 +40,17 @@ Os dois mapas ficam lado a lado e no mesmo tamanho, para a diferença entre vend
 
 ## O que mudei em relação à aula
 
-- **A pizza esconde prejuízo.** O Enterprise tem lucro de US$ -614.545,62, e o gráfico de pizza não desenha valor negativo: a fatia some e as outras parecem somar 100%. Dá para ver isso no próprio relatório: a pizza mostra o governo com 65% do lucro, porque calcula a fatia só sobre os segmentos com lucro positivo. Contando o prejuízo, a fatia real é de 67%. Mantive a pizza, que o desafio pede, e coloquei ao lado um gráfico de barras que mostra o Enterprise abaixo de zero.
-- **Preço médio no lugar da soma de preços.** Na aula, o gráfico de área somava a coluna `Sale Price`. Somar o preço de cada linha dá um número sem significado, então criei a medida *Preço médio de venda* (vendas brutas ÷ unidades).
+- **A pizza esconde prejuízo.** O Enterprise tem lucro de US$ -614.545,62, e o gráfico de pizza não desenha valor negativo: a fatia some e as outras parecem somar 100%. Dá para ver isso no próprio relatório: a pizza mostra o governo com 65% do lucro, porque calcula a fatia só sobre os segmentos com lucro positivo. Contando o prejuízo, a fatia real é de 67%. A pizza continua, porque o desafio pede, e ao lado dela há um gráfico de barras que mostra o Enterprise abaixo de zero.
+- **Preço médio no lugar da soma de preços.** Na aula, o gráfico de área somava a coluna `Sale Price`. Somar o preço de cada linha dá um número sem significado, então o relatório usa a medida *Preço médio de venda* (vendas brutas ÷ unidades).
 - **Medidas explícitas.** Vendas, Unidades vendidas, Lucro, Preço médio de venda e Margem % ficam na tabela `_Medidas`, cada uma com descrição. Os visuais usam essas medidas, não a soma automática das colunas.
-- **Mapa clássico em vez do Azure Maps.** O Azure Maps só aparece com o Power BI conectado a uma conta corporativa, que eu não tenho. Usei o visual de mapa clássico, que funciona sem login. Para ele aparecer, é preciso marcar "Usar visuais de Mapa e Mapa Preenchido" em Arquivo > Opções > Global > Segurança. A Microsoft já anunciou que esse visual vai sair de linha.
+- **Mapa clássico em vez do Azure Maps.** O Azure Maps só aparece com o Power BI conectado a uma conta corporativa, que eu não tenho. O relatório usa o visual de mapa clássico, que funciona sem login. Para ele aparecer, é preciso marcar "Usar visuais de Mapa e Mapa Preenchido" em Arquivo > Opções > Global > Segurança. A Microsoft já anunciou que esse visual vai sair de linha.
 
 ## Tratamento dos dados
 
 Feito no Power Query:
 
-- A coluna de vendas vem da planilha como `" Sales"`, com um espaço no começo. Renomeei para `Sales`.
-- Defini o tipo de cada coluna (texto, número, data). O ano vinha como texto.
+- A coluna de vendas vem da planilha como `" Sales"`, com um espaço no começo, e é renomeada para `Sales`.
+- Cada coluna recebe o tipo certo (texto, número, data). O ano vinha como texto.
 - O mês aparece na ordem do calendário, não na alfabética (`Month Name` ordenado por `Month Number`).
 
 ## Conferência dos números
@@ -76,7 +76,7 @@ Soma direta da planilha. O arquivo `powerbi/conferencia.dax` compara esses valor
 
 ## Publicação
 
-O desafio pedia para publicar o relatório e levá-lo ao PowerPoint. As duas coisas exigem uma conta corporativa ou de escola no Power BI, que eu não tenho. Por isso, segui a alternativa do próprio desafio e salvei o projeto, em dois formatos: `.pbix` para abrir direto e PBIP para ver as mudanças no Git.
+O desafio pedia para publicar o relatório e levá-lo ao PowerPoint. As duas coisas exigem uma conta corporativa ou de escola no Power BI, que eu não tenho. Por isso, a entrega segue a alternativa do próprio desafio: o projeto salvo, em dois formatos: `.pbix` para abrir direto e PBIP para ver as mudanças no Git.
 
 ## Como abrir
 
@@ -105,4 +105,4 @@ Baseado no repositório da professora [julianazanelatto/power_bi_analyst](https:
 
 ## Sobre o uso de IA
 
-Defini o que cada página devia responder e o que mudar em relação à aula. O Claude gerou os arquivos do projeto e conferiu os totais na planilha. Eu abri o relatório no Power BI Desktop, conferi os números e revisei cada visual.
+Este projeto foi montado com o Claude: ele gerou os arquivos do Power BI (modelo, medidas e páginas), os testes e este README a partir do roteiro do desafio, e conferiu os números no Power BI Desktop. Vou refazer a página 3 por conta própria no Power BI Desktop e atualizar esta nota.
