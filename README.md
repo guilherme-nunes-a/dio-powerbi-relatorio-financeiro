@@ -101,7 +101,7 @@ tests/test_relatorio.py          teste dos campos dos visuais e das tabelas do R
 docs/img/                        prints das páginas
 ```
 
-Baseado no repositório da expert [julianazanelatto/power_bi_analyst](https://github.com/julianazanelatto/power_bi_analyst).
+Baseado no repositório da professora [julianazanelatto/power_bi_analyst](https://github.com/julianazanelatto/power_bi_analyst).
 
 ## Sobre o uso de IA
 
