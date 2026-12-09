@@ -2,7 +2,7 @@
 
 Primeiro relatório da Formação Power BI Analyst da DIO: três páginas sobre vendas, unidades e lucro de uma base de exemplo da Microsoft.
 
-![Página 2 — Vendas e lucro por país](docs/img/pagina-2.png)
+![Página 3 — Onde está o lucro](docs/img/pagina-3.png)
 
 ## Em 30 segundos
 
@@ -25,6 +25,8 @@ O desafio pedia para replicar duas páginas feitas na aula e criar uma terceira 
 
 **Página 2 — Países.** Cartões com o total de vendas e de unidades, lucro por país (pizza), lucro por período e vendas por país (colunas).
 
+![Página 2](docs/img/pagina-2.png)
+
 **Página 3 — Onde está o lucro.** A página criada no desafio.
 
 | Visual | O que mostra | Dica de ferramenta |
@@ -41,7 +43,7 @@ Os dois mapas ficam lado a lado e no mesmo tamanho, para a diferença entre vend
 - **A pizza esconde prejuízo.** O Enterprise tem lucro de US$ -614.545,62, e o gráfico de pizza não desenha valor negativo: a fatia some e as outras parecem somar 100%. Dá para ver isso no próprio relatório: a pizza mostra o governo com 65% do lucro, porque calcula a fatia só sobre os segmentos com lucro positivo. Contando o prejuízo, a fatia real é de 67%. Mantive a pizza, que o desafio pede, e coloquei ao lado um gráfico de barras que mostra o Enterprise abaixo de zero.
 - **Preço médio no lugar da soma de preços.** Na aula, o gráfico de área somava a coluna `Sale Price`. Somar o preço de cada linha dá um número sem significado, então criei a medida *Preço médio de venda* (vendas brutas ÷ unidades).
 - **Medidas explícitas.** Vendas, Unidades vendidas, Lucro, Preço médio de venda e Margem % ficam na tabela `_Medidas`, cada uma com descrição. Os visuais usam essas medidas, não a soma automática das colunas.
-- **Mapa novo.** Usei o Azure Maps, porque o visual de mapa antigo (Bing) está saindo de linha no Power BI. O Azure Maps só aparece com o Power BI Desktop conectado a uma conta.
+- **Mapa clássico em vez do Azure Maps.** O Azure Maps só aparece com o Power BI conectado a uma conta corporativa, que eu não tenho. Usei o visual de mapa clássico, que funciona sem login. Para ele aparecer, é preciso marcar "Usar visuais de Mapa e Mapa Preenchido" em Arquivo > Opções > Global > Segurança. A Microsoft já anunciou que esse visual vai sair de linha.
 
 ## Tratamento dos dados
 
@@ -72,7 +74,15 @@ Soma direta da planilha. O arquivo `powerbi/conferencia.dax` compara esses valor
 | Midmarket | 660.103,07 |
 | Enterprise | -614.545,62 |
 
+## Publicação
+
+O desafio pedia para publicar o relatório e levá-lo ao PowerPoint. As duas coisas exigem uma conta corporativa ou de escola no Power BI, que eu não tenho. Por isso, segui a alternativa do próprio desafio e salvei o projeto, em dois formatos: `.pbix` para abrir direto e PBIP para ver as mudanças no Git.
+
 ## Como abrir
+
+O jeito mais simples é abrir `powerbi/RelatorioFinanceiro.pbix` no Power BI Desktop. Para os mapas aparecerem, marque "Usar visuais de Mapa e Mapa Preenchido" em Arquivo > Opções > Global > Segurança.
+
+Para abrir o projeto em PBIP:
 
 1. Clone o repositório.
 2. Abra `powerbi/RelatorioFinanceiro.pbip` no Power BI Desktop.
@@ -84,6 +94,7 @@ Para rodar o teste: `pip install pandas openpyxl pytest` e depois `python -m pyt
 
 ```
 dados/Financial Sample.xlsx      base do curso
+powerbi/RelatorioFinanceiro.pbix relatório pronto para abrir
 powerbi/RelatorioFinanceiro.pbip projeto do Power BI (formato PBIP, legível no Git)
 powerbi/conferencia.dax          consulta que confere o relatório contra a planilha
 tests/test_relatorio.py          teste dos campos dos visuais e das tabelas do README
