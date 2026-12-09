@@ -10,7 +10,7 @@
     "tabOrder": 2
   },
   "visual": {
-    "visualType": "azureMap",
+    "visualType": "map",
     "query": {
       "queryState": {
         "Category": {
