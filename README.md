@@ -105,4 +105,4 @@ Baseado no repositório da professora [julianazanelatto/power_bi_analyst](https:
 
 ## Sobre o uso de IA
 
-Este projeto foi montado com o Claude: ele gerou os arquivos do Power BI (modelo, medidas e páginas), os testes e este README a partir do roteiro do desafio, e conferiu os números no Power BI Desktop. Vou refazer a página 3 por conta própria no Power BI Desktop e atualizar esta nota.
+Este projeto foi montado com o Claude: ele gerou os arquivos do Power BI (modelo, medidas e páginas) e testes a partir do roteiro do desafio, e conferiu os números no Power BI Desktop.
